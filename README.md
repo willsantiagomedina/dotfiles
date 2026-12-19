@@ -33,7 +33,7 @@ The flake installs Neovim, Fish, ripgrep, fd, and Tree-sitter. It also makes Lua
 
 Before you activate Home Manager, check your username and config paths.
 
-1. If your Mac username differs from `willsantiago`, replace it in [flake.nix](home-manager/flake.nix) and [home.nix](home-manager/home.nix). Run `whoami` to check the spelling.
+1. If your Mac username differs from `willsantiago`(it will unless you're me), replace it in [flake.nix](home-manager/flake.nix) and [home.nix](home-manager/home.nix). Run `whoami` to check the spelling.
 2. If you already use any of the paths below, move them aside first. Home Manager creates links to this checkout.
 
 | Home Manager link | Source |
