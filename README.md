@@ -54,6 +54,36 @@ nvim/
 
 ## 📥 Installation
 
+### Home Manager on Apple Silicon
+
+My Mac uses standalone Home Manager with Nix flakes. The configuration assumes
+the account `willsantiago` and this checkout at `~/.dotfiles`. With Nix installed,
+run the first activation from the checkout.
+
+```sh
+cd ~/.dotfiles/home-manager
+nix --extra-experimental-features 'nix-command flakes' build '.#homeConfigurations.willsantiago.activationPackage' --out-link ./result
+./result/activate
+unlink ./result
+```
+
+If you already have files at `~/.config/home-manager`, `~/.config/nix`, or
+`~/.config/nvim-dotfiles`, back them up before activation. Add this after
+Homebrew initializes in `~/.zshrc`.
+
+```zsh
+if [[ -r "$HOME/.config/home-manager/session.zsh" ]]; then
+  source "$HOME/.config/home-manager/session.zsh"
+fi
+```
+
+Open a new terminal and run `home-manager switch` after editing
+[home.nix](home-manager/home.nix). The Nix version of `nvim` uses this repo's
+`nvim/` directory through `~/.config/nvim-dotfiles`. LazyVim can write its
+lockfile there. Run `NVIM_APPNAME=nvim nvim` to use `~/.config/nvim` instead.
+
+The manual installation below is an alternative to Home Manager.
+
 ### Neovim Configuration
 
 1. **Backup your existing Neovim configuration** (if any):
